@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtime Recharge System</title>
+    <style>
+        /* --- Core Reset & Dark Theme --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #rechargeCard {
+            background: #1f2833;
+            max-width: 650px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2f3b4c;
+        }
+
+        /* --- Typography & Headings --- */
+        h2 {
+            color: #66fcf1;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        label {
+            color: #45f3ff;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* --- Layout Containers --- */
+        section {
+            background: #151a22;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid #242f3d;
+        }
+
+        .d-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .d-flex {
+                flex-direction: row;
+            }
+            .d-flex > div {
+                flex: 1;
+            }
+        }
+
+        /* --- Form Inputs & Selects --- */
+        .form-select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b0c10;
+            color: #fff;
+            border: 2px solid #45f3ff;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus, input[type="text"]:focus {
+            box-shadow: 0 0 10px rgba(69, 243, 255, 0.5);
+        }
+
+        /* --- Generated Pin Display --- */
+        h1 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin: 15px 0;
+        }
+
+        #myPin {
+            color: #00ff88;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+            background: #0b0c10;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px dashed #00ff88;
+            display: inline-block;
+            word-break: break-all;
+        }
+
+        /* --- Action Buttons --- */
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00b359);
+            color: #0b0c10;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #45f3ff, #1f8eed);
+            color: #0b0c10;
+        }
+
+        /* --- Dropdown Balance Section --- */
+        .balance-container {
+            background: linear-gradient(135deg, #151a22, #1f2833);
+            border: 2px solid #66fcf1;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .balance-container h1 {
+            margin: 0;
+            color: #66fcf1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .balance-container h1::after {
+            content: '▼';
+            font-size: 0.8rem;
+            color: #66fcf1;
+            transition: transform 0.3s ease;
+        }
+
+        .balance-container h3 {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin: 0;
+            padding-left: 10px;
+            font-size: 1rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        #mtnBal { color: #FFCC00; }
+        #airtelBal { color: #E50000; }
+        #mobileBal { color: #a3ff00; }
+        #gloBal { color: #00FF00; }
+
+        .balance-container:hover h1::after,
+        .balance-container:focus-within h1::after {
+            transform: rotate(180deg);
+        }
+
+        .balance-container:hover h3,
+        .balance-container:focus-within h3 {
+            max-height: 50px;
+            opacity: 1;
+            margin-top: 12px;
+            padding-bottom: 4px;
+        }
+
+        /* --- Floating Filter Tabs Bar --- */
+        .filter-tabs {
+            background-color: #0b0c10;
+            display: flex;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid #242f3d;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-tabs button {
+            flex: 1;
+            margin: 0;
+            padding: 10px;
+            font-size: 0.85rem;
+            background: transparent;
+            color: #c5c6c7;
+            border-radius: 6px;
+            text-transform: none;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tabs button:hover {
+            color: #fff;
+        }
+
+        .filter-tabs button.active {
+            background: #242f3d;
+            color: #66fcf1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Responsive Data Table --- */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background: #0b0c10;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #242f3d;
+            color: #45f3ff;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #151a22;
+            color: #e2e8f0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="rechargeCard">
+        <!-- Generator Section -->
+        <section>
+            <main class="d-flex">
+                <div>
+                    <label for="provider">Select a Provider</label>
+                    <select class="form-select" id="provider">
+                        <option value="">Select a Provider</option>
+                        <option value="MTN">MTN</option>
+                        <option value="Airtel">Airtel</option>
+                        <option value="9mobile">9mobile</option>
+                        <option value="Glo">Glo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="amount">Select Price</label>
+                    <select class="form-select" id="amount">
+                        <option value="">Select a Price</option>
+                        <option value="100">100</option>
+                        <option value="200">200</option>
+                        <option value="500">500</option>
+                        <option value="1000">1000</option>
+                    </select>
+                </div>
+            </main>
+            <div>
+                <h1>Pin: <span id="myPin"></span></h1>
+            </div>
+            <button onclick="genAirtime()" class="btn btn-success">Generate Airtime</button>
+        </section>
+
+        <!-- Reloader Section -->
+        <section>
+            <h2>Load Airtime</h2>
+            <small style="color: gray; display: block; margin-bottom: 8px;">Format: *311*15-digit-pin#</small>
+            <input id="loadInput" type="text" placeholder="*311*...">
+            <button onclick="loadAirtime()" class="btn btn-primary">Load airtime</button>
+        </section>
+
+        <!-- Balance Widget -->
+        <div class="balance-container">
+            <h1>Total Balance: <span id="bal">0</span></h1>
+            <h3>MTN: <span id="mtnBal">0</span></h3>
+            <h3>Airtel: <span id="airtelBal">0</span></h3>
+            <h3>9mobile: <span id="mobileBal">0</span></h3>
+            <h3>Glo: <span id="gloBal">0</span></h3>
+        </div>
+
+        <!-- History/Database Section -->
+        <section>
+            <!-- Floating Clean Tab Switcher Component -->
+            <div class="filter-tabs">
+                <button id="btnAll" class="active" onclick="changeFilter('all')">All Pins</button>
+                <button id="btnUsed" onclick="changeFilter('used')">Used</button>
+                <button id="btnUnused" onclick="changeFilter('unused')">Unused</button>
+            </div>
+
+            <div class="table-container">
+                <table id="table">
+                    <thead id="thead">
+                        <tr>
+                            <th>s/n</th>
+                            <th>Pin</th>
+                            <th>Status</th>
+                            <th>Provider</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let providerElement = document.getElementById('provider')
+        let amountElement = document.getElementById('amount')
+        let cardDatabase = JSON.parse(localStorage.getItem('allCards')) || []
+
+        let balances = JSON.parse(localStorage.getItem('networkBalances')) || {
+            total: 0,
+            MTN: 0,
+            Airtel: 0,
+            "9mobile": 0,
+            Glo: 0
+        }
+
+        let myPins = document.getElementById('myPin')
+        let currentFilter = 'all'
+
+        function genAirtime() {
+            let providerName = providerElement.value
+            let Amount = amountElement.value
+
+            if (!providerName || !Amount) {
+                alert('Pick a provider and amount')
+                return
+            }
+
+            let pin = "";
+            for (let index = 0; index < 15; index++) {
+                let randomNumber = Math.floor(Math.random() * 10)
+                pin = pin + randomNumber
+            }
+            myPins.innerHTML = pin
+
+            let card = {
+                network: providerElement.value,
+                amount: amountElement.value,
+                pin,
+                isUsed: false
+            }
+            cardDatabase.push(card)
+            localStorage.setItem('allCards', JSON.stringify(cardDatabase))
+            displayTable()
+        }
+
+        function changeFilter(filterType) {
+            currentFilter = filterType
+            
+            document.getElementById('btnAll').classList.remove('active')
+            document.getElementById('btnUsed').classList.remove('active')
+            document.getElementById('btnUnused').classList.remove('active')
+            
+            if (filterType === 'all') document.getElementById('btnAll').classList.add('active')
+            if (filterType === 'used') document.getElementById('btnUsed').classList.add('active')
+            if (filterType === 'unused') document.getElementById('btnUnused').classList.add('active')
+            
+            displayTable()
+        }
+
+        function displayTable() {
+            let tbody = document.getElementById('tbody')
+            tbody.innerHTML = ''
+            
+            cardDatabase.forEach((card, index) => {
+                if (currentFilter === 'used' && card.isUsed === false) return;
+                if (currentFilter === 'unused' && card.isUsed === true) return;
+                
+                tbody.innerHTML += `<tr>
+                    <td> ${index + 1}</td>
+                    <td> ${card.pin}</td>
+                    <td> ${card.isUsed ? 'used' : 'not used'}</td>
+                    <td> ${card.network}</td>
+                    <td> ${card.amount}</td>
+                </tr>`
+            })
+        }
+
+        function updateBalanceDOM() {
+            document.getElementById('bal').innerHTML = balances.total
+            document.getElementById('mtnBal').innerHTML = balances.MTN
+            document.getElementById('airtelBal').innerHTML = balances.Airtel
+            document.getElementById('mobileBal').innerHTML = balances['9mobile']
+            document.getElementById('gloBal').innerHTML = balances.Glo
+        }
+
+        function loadAirtime() {
+            let loadInput = document.getElementById('loadInput')
+            let cardToBeRechargedTotalFormat = loadInput.value.trim()
+            let cardPin = cardToBeRechargedTotalFormat.slice(5, 20)
+
+            if (cardDatabase.length === 0) {
+                alert('generate a card before you recharge')
+                return
+            }
+
+            let foundCard = cardDatabase.find((card) => { return card.pin === cardPin })
+
+            if (!cardToBeRechargedTotalFormat) {
+                alert('Input cannot be empty')
+            } else if (
+                !cardToBeRechargedTotalFormat.startsWith('*311*') ||
+                !cardToBeRechargedTotalFormat.endsWith('#') ||
+                cardToBeRechargedTotalFormat.length !== 21 ||
+                isNaN(cardPin)
+            ) {
+                alert('invalid format. Must look like: *311*15digits#')
+            } else if (!foundCard) {
+                alert('invalid card')
+            } else if (foundCard.isUsed) {
+                alert('this card has been used by you!')
+            } else {
+                alert(`you have successfully recharged ${foundCard.network} worth ${foundCard.amount} `)
+
+                foundCard.isUsed = true
+                let dynamicAmount = Number(foundCard.amount)
+                balances.total += dynamicAmount
+                balances[foundCard.network] += dynamicAmount
+
+                localStorage.setItem('allCards', JSON.stringify(cardDatabase))
+                localStorage.setItem('networkBalances', JSON.stringify(balances))
+
+                displayTable()
+                updateBalanceDOM()
+                loadInput.value = ""
+            }
+        }
+
+        // Initialize setup
+        displayTable()
+        updateBalanceDOM()
+    </script>
+</body>
+
+</html>
