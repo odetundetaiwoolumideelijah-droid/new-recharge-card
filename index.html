@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airtime Recharge System</title>
+    <title>document</title>
     <style>
-        /* --- Core Reset & Dark Theme --- */
+       
         * {
             box-sizing: border-box;
             margin: 0;
@@ -271,8 +271,7 @@
 
 <body>
     <div id="rechargeCard">
-        <!-- Generator Section -->
-        <section>
+           <section>
             <main class="d-flex">
                 <div>
                     <label for="provider">Select a Provider</label>
@@ -302,7 +301,7 @@
             <button onclick="genAirtime()" class="btn btn-success">Generate Airtime</button>
         </section>
 
-        <!-- Reloader Section -->
+     
         <section>
             <h2>Load Airtime</h2>
             <small style="color: gray; display: block; margin-bottom: 8px;">Format: *311*15-digit-pin#</small>
@@ -310,7 +309,7 @@
             <button onclick="loadAirtime()" class="btn btn-primary">Load airtime</button>
         </section>
 
-        <!-- Balance Widget -->
+   
         <div class="balance-container">
             <h1>Total Balance: <span id="bal">0</span></h1>
             <h3>MTN: <span id="mtnBal">0</span></h3>
@@ -319,9 +318,9 @@
             <h3>Glo: <span id="gloBal">0</span></h3>
         </div>
 
-        <!-- History/Database Section -->
+       
         <section>
-            <!-- Floating Clean Tab Switcher Component -->
+           
             <div class="filter-tabs">
                 <button id="btnAll" class="active" onclick="changeFilter('all')">All Pins</button>
                 <button id="btnUsed" onclick="changeFilter('used')">Used</button>
